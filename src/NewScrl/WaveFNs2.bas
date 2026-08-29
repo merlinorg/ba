@@ -1,0 +1,11 @@
+   10 REM>WaveFNs2
+   20 DEFPROCdo(O,WID)
+   30 !E%=(((12<<8)*WID/12/23)<<16)+96*INTO:E%-=4
+   40 o=(o+1)MOD 1280:IF o=0G=GET:CLS
+   50 GCOL 32:POINT o,1023-3*O:GCOL 43:POINT o,1023-3*O-3*WID
+   60 ENDPROC
+   70 DEFPROCstraight(wi,of,le)
+   80 FORA=1TOle
+   90 PROCdo(wi,of)
+  100 NEXT
+  110 ENDPROC

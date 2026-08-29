@@ -1,0 +1,4 @@
+*KEY1DIM code 131072:LIBRARY"$.Library.Longutils":pass=0:P%=code:[OPT0:FNsoundtrack("Piano")
+*KEY2pass=2:P%=code:[OPT2:FNsoundtrack("Piano")
+*KEY3CALL soundinit
+*KEY4REP.WAIT:WAIT:!mymusicctr+=1:CALL soundrep:WAIT:!mymusicctr+=1:CALL soundrep:U.0       

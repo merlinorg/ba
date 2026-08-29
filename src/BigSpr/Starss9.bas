@@ -1,0 +1,56 @@
+   10 REM>Starss9
+   20 *MODE68
+   30 XE%=480:YE%=384
+   40 SX%=384:SY%=288
+   50 SP%=-4
+   60 NS%=360
+   70 LE%=131072
+   80 LIBRARY"$.Library.LongUtils"
+   90 LIBRARY"BigSpr2FN"
+  100 DIMAD%LE%:L%=AD%+LE%
+  110 FORpass=8TO10STEP2:P%=AD%:[OPTpass
+  120 .stdr:FNadr(5,"sst",1):FNadr(4,"mad",1):MOV8,#&10C0:LDMIA8,{8}:MOV9,#NS%
+  130 LDR12,clst:EOR12,12,#((clsp+4)EOR(clsp)):STR12,clst:LDMIA12,{12}
+  140 MOV7,#0:.figlp:LDMIA12!,{6}:STRB7,[6]:SUBS9,9,#1:BNE figlp
+  150 MOV9,#NS%:SUB9,9,#1:LDR12,clst:LDMIA12,{12}
+  160 .lop:LDMIA2!,{6}:CMP2,5:SUBGE2,2,#NS%*4:MOV7,6,LSR#16:BIC6,6,7,LSL#16
+  170 SUBS6,6,0:CMP6,#XE%/2:SUBGE6,6,#XE%:CMN6,#XE%/2:ADDLT6,6,#XE%
+  180 SUBS7,7,1:CMP7,#YE%/2:SUBGE7,7,#YE%:CMN7,#YE%/2:ADDLT7,7,#YE%
+  190 LDMIA4!,{3}:CMP6,#0:RSBMI6,6,#0:MUL 6,3,6:RSBMI6,6,#0:MOV6,6,ASR#9:ADDS6,6,#SX%>>1:RSBGES10,6,#SX%:STMLEIA12!,{8}:BLE nopl
+  200 CMP7,#0:RSBMI7,7,#0:MUL 7,3,7:RSBMI7,7,#0:MOV7,7,ASR#9:ADDS7,7,#SY%>>1:RSBGES10,7,#SY%:STMLEIA12!,{8}:BLE nopl
+  210 ADD6,6,7,LSL#7:ADD6,6,7,LSL#8
+  220 LDRB10,[5,9]:LDRB11,[6,8]!:MOVS11,11:STREQB10,[6]:STMEQIA12!,{6}:STMNEIA12!,{8}
+  230 .nopl:SUBS9,9,#1:BGE lop:MOVS15,14
+  240 .clst:DCD clsp
+  250 .clsp:DCDclsl:DCDclsl+4*NS%
+  260 .clsl:FNalsp(NS%*4):FNalsp(NS%*4)
+  270 .clad:FNalsp(NS%*4)
+  280 .sst:FNalsp(NS%)
+  290 .mad:FNalsp(NS%*4)
+  300 FNsisprfn
+  310 ]NEXT
+  320 FORK%=0TONS%-1:sst?K%=FNcol((NS%-1-K%)*16/NS%):!(K%*4+clad)=RND(XE%)+(RND(YE%)<<16)-65537:!(K%*4+mad)=65536/(NS%-K%):NEXT
+  330 FORK%=0TONS%*2-1:clsl!(K%<<2)=!&10C0:NEXT
+  340 A%=XE%:B%=YE%:C%=clad
+  350 E=1
+  360 W%=0
+  370 BB%=YE%:S=0
+  380 CC%=clad
+  390 MODE68:OFF
+  400 CLS:SYS "OS_Byte",112,2:CLS
+  410 AA%=XE%
+  420 REPEATWAIT:SYS "OS_Byte",113,E:E=3-E:SYS "OS_Byte",112,E:CALLstdr:AA%=(AA%+(INKEY-98-INKEY-67)*2+XE%):BB%=(BB%+(INKEY-80-INKEY-105)*2+YE%):CC%=clad+((CC%-clad-(SP%<<(-1*(W%)))+4*NS%)MOD(4*NS%)):IFW% WAIT
+  430 W%=INKEY-99
+  440 XA%=A%:XB%=B%:XC%=C%:A%=sprdat:B%=384-280>>1:C%=16:CALL spriter
+  441 A%=sprdat2:B%=384-311>>1:C%=128:CALL spriter
+  450 A%=(AA%+XE%-1*64*SIN(S))MODXE%:B%=(BB%+YE%-1*64*COSS)MODYE%:C%=XC%:S+=.1
+  460 C%=CC%+0*4*INT(64*COSS):IFC%<clad C%+=NS%<<2
+  470 IFC%>=sst C%-=NS%<<2
+  480 H%=C%-4:C%-=((NS%<<2)*(C%<clad)):!C%=RND(XE%)+(RND(YE%)<<16)-65537
+  490 SP%+=(INKEY-55-INKEY-56)<<1:UNTIL0
+  500 END
+  510 DEFFNcol(Z%):CASEZ%OF
+  520 WHEN0,1,2,3:=Z%
+  530 WHEN4,5,6,7:=Z%+40
+  540 WHEN8,9,10,11:=Z%+200
+  550 WHEN12,13,14,15:=Z%+240

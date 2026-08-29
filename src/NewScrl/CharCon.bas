@@ -1,0 +1,13 @@
+   10 REM>CharCon
+   20 MODE0:OFF
+   30 *SLOAD CharS
+   40 DIM A% 131072
+   50 E%=A%
+   60 FOR H%=ASC"A"TOASC"F"
+   70 OSCLI("SCHOOSE "+CHR$H%)
+   80 CLS:PLOT237,0,0
+   90 FOR X%=0TO7:FORY%=0TO15
+  100 ?E%=?(!356+80*(Y%+240)+X%):E%+=1
+  110 NEXT,
+  120 G=GET:NEXT
+  130 OSCLI("SAVE CharDat "+STR$~A%+" "+STR$~E%)

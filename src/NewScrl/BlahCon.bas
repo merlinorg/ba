@@ -1,0 +1,17 @@
+   10 REM>BlahCon
+   20 *SLOAD BLAHQ
+   30 *SCHOOSE BLAH
+   40 MODE15
+   50 PLOT237,0,0
+   60 DIM A% 16384
+   70 E%=A%
+   80 FOR N%=0TO639
+   90 F%=0
+  100 FORQ%=255 TO 256-23STEP-1
+  101 F%=F%<<1
+  110 IF?(Q%*640+N%+!&10C0) F%=F%OR1:?(Q%*640+N%+!&10C0)=17
+  120 NEXT
+  121 PRINTTAB(0,0)~F%
+  130 !E%=F%:E%+=4
+  140 NEXT
+  150 OSCLI("Save BlahDat "+STR$~A%+" "+STR$~E%)

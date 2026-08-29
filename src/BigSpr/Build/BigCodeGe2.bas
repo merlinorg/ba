@@ -1,0 +1,32 @@
+   10 REM>BigCodeGen
+   20 REMwordalined,nomask
+   30 LIBRARY"$.Library.LongUtils"
+   40 DIMcode 131072
+   50 FORpass=0TO2STEP2
+   60 P%=code
+   70 [OPTpass
+   80 .adrs
+   90 FNsp(81*4)
+  100 ]FORwidth=0TO80
+  110 adrs!(width<<2)=P%-adrs
+  120 current=width
+  130 WHILEcurrent>10
+  140 temp=FNnorm
+  150 current-=11
+  160 ENDWHILE
+  170 temp=EVAL("FNfin"+STR$current)
+  180 NEXT,
+  190 OSCLI("SAVE ^.BigCode "+STR$~code+" "+STR$~P%)
+  200 END
+  210 DEFFNnorm:[OPTpass:LDMIA0!,{2-12}:STMIA1!,{2-12}:]=0
+  220 DEFFNfin0:[OPTpass:MOVS15,14:]=0
+  230 DEFFNfin1:[OPTpass:LDMIA0!,{2}:STMIA1!,{2}:MOVS15,14:]=0
+  240 DEFFNfin2:[OPTpass:LDMIA0!,{2-3}:STMIA1!,{2-3}:MOVS15,14:]=0
+  250 DEFFNfin3:[OPTpass:LDMIA0!,{2-4}:STMIA1!,{2-4}:MOVS15,14:]=0
+  260 DEFFNfin4:[OPTpass:LDMIA0!,{2-5}:STMIA1!,{2-5}:MOVS15,14:]=0
+  270 DEFFNfin5:[OPTpass:LDMIA0!,{2-6}:STMIA1!,{2-6}:MOVS15,14:]=0
+  280 DEFFNfin6:[OPTpass:LDMIA0!,{2-7}:STMIA1!,{2-7}:MOVS15,14:]=0
+  290 DEFFNfin7:[OPTpass:LDMIA0!,{2-8}:STMIA1!,{2-8}:MOVS15,14:]=0
+  300 DEFFNfin8:[OPTpass:LDMIA0!,{2-9}:STMIA1!,{2-9}:MOVS15,14:]=0
+  310 DEFFNfin9:[OPTpass:LDMIA0!,{2-10}:STMIA1!,{2-10}:MOVS15,14:]=0
+  320 DEFFNfin10:[OPTpass:LDMIA0!,{2-11}:STMIA1!,{2-11}:MOVS15,14:]=0

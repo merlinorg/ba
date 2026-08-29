@@ -1,0 +1,4 @@
+¬HÝ¤colit(C,R,G,B):?P%=19:P%?1=C:P%?2=16:P%?3=R:P%?4=G:P%?5=B:P%+=6:=0¶ÀÝ¤evonmode9:[OPTpass:BL scrswmode9:STR13,tamp:MOV0,#&10C0:LDMIA0,{0}:¤ldr(13,"ols",1):BL winny:MOV0,#&10C0:LDMIA0,{0}:ADD0,0,#192*248:¤ldr(13,"ols",1):ADD13,13,#192*248:BL winny:LDR13,tampÀ^MOV0,#&10:¤adr(1,"eventmode9",1):MOV2,#0:SWI "OS_Claim":MOV0,#14:MOV1,#4:SWI "OS_Byte":]=0ÊwÝ¤evoffmode9:[OPTpass:MOV0,#13:MOV1,#4:\SWI "OS_Byte":MOV0,#&10:¤adr(1,"eventmode9",1):MOV2,#0:SWI "OS_Release":]=0ÔÝ¤chang(N):ÈŽ N ÊÞ
+É 7:=4è
+É 8:=5ò
+É 9:=1üÉ 10:=6	É 11:=8	É 12:=2	É 13:=9	$É 14:=10	.É 15:=3	8Ë	B„Ý¤evonmode13:[OPTpass:BL scrswmode13:MOV0,#&10:¤adr(1,"eventmode13",1):MOV2,#0:SWI "OS_Claim":MOV0,#14:MOV1,#4:SWI "OS_Byte":]=0	LxÝ¤evoffmode13:[OPTpass:MOV0,#13:MOV1,#4:SWI "OS_Byte":MOV0,#&10:¤adr(1,"eventmode13",1):MOV2,#0:SWI "OS_Release":]=0ÿ

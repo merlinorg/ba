@@ -1,0 +1,81 @@
+>!Pointer.!Help
+
+Sorry. Help comes later
+
+!Pointer file format                                        
+All paths should end in .
+Each line may consist of the following:
+; <anything>
+  This is a comment and ignored by the program                  
+  Example:
+    ; This file was created by Jeffrey Smythe-SosijRole on 3rd September 1989
+@command action
+   command can be one of (commands are not case sensitive and cannot be
+   abbreviated). The space is not optional.
+      fil : the action defines what happens when a file is dragged to the
+         pointer whose type does not have a defined action. Possible
+         actions are:
+            @Dialog : open a dialog box asking where to put the file.
+            @Reject : give an error
+            @Ignore : dont allow the save but give no error (like dropping on
+               the background)
+            @SetType : offer to set the file to another type
+            <path>  : save the file to this path
+            @Subdialog <path> : save to a concatenation of path and a subdir
+               typed in a dialog
+            @Submenu <path> : save to a concatenation of path and a subdir or
+               subsubdir selected from a menu
+         Example:
+            @fil @dialog
+      dir : the action defines what happens when a directory is dragged to
+         the pointer. Possible actions are:
+            @Dialog,@Reject,@Ignore,<path>,@Subdialog <path>,@Submenu <path>
+            and
+            @Open : do a Filer_OpenDir on the directory
+         Example:
+            @dir @reject
+      app : the action defines what happens when an application directory is
+         dragged to the pointer. Possible actions are:
+            @Dialog,@Reject,@Ignore,<path>,@Subdialog <path>,@Submenu <path>
+            and
+            @Open : do a Filer_OpenDir on the directory
+            @Run <parameters> : run the application with these parameters
+         Example:
+            @app @open
+      blk : the action is a number defining the start of a list of
+         consecutive paths. After an @blk each line may contain one of
+         @Dialog,@Reject,@Ignore,@SetType,,<path>,@Subdialog <path>,@Submenu          <path>  
+         Example:
+            @blk 700
+            adfs::MainHard.$.jeffrey.
+            adfs::MainHard.$.yuppie.stuff.
+            adfs::MainHard.$.filofax.                  
+            @Reject     
+            ; don't allow type 703: not defined
+            adfs::MainHard.$.perrier.eau.what.a.big.path.
+            adfs::MainHard.$.arfle.barfle.gloop.  
+            adfs::MainHard.$.Wibble.Wibble.Wibble.Wibble.Wibble.
+            @end
+      end : ends an @blk command. It must be present.
+      pre : defines a prefix. After this all paths are prefixed by this
+         string.                        
+         Example:
+            @pre adfs::MainHard.$.
+      fdel : When a file is dragged from a filer window to the pointer it
+         may be copied if that type has been set to a path. This defines
+         whether the file is deleted after the copy. Action can be @Yes or
+         @No.
+      fsdel : is the same as fdel, except that it is referenced if shift was
+         held down at drop time.
+      ddel : is the same as fdel but applies to directories.
+      dsdel : is the same as fsdel but applies to directories.
+      untyped : defines what happens to untyped files when they are dragged
+        to the pointer icon. Possible actions are @Dialog,@Reject,@Ignore,
+        @settype,<path>,@Subdialog <path>,@Submenu <path>
+xxx string
+   xxx: range 0 to fff. No need for leading 0s.
+   string is a path ending in dirname. It should be a full path. It can also
+      be an action as defined above selected from @dialog, @reject, @ignore,
+      @settype,<path>,@Subdialog <path>,@Submenu <path>
+Any rumour that I defined this file format one Sunday during the Archers and
+a rather boring program about the start of the war is entirely irrelevant.

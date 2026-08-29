@@ -1,0 +1,68 @@
+   10 REM>Funcy3
+ 1350 DEFFNwarble2:[OPTpass
+ 1360 .eventmode9
+ 1370 CMP0,#4:MOVNES15,14
+ 1380 STMFD13!,{0-12,14}
+ 1390 MOV9,15:ORR10,9,#3:TEQP10,#0:MOVNV0,0:STMFD13!,{9,14}
+ 1400 BL scrswmode9
+ 1410 BL soundrep
+ 1420 BL clsmode9:BL star
+ 1430 LDMFD13!,{9,14}:TEQP9,#0:MOVNV0,0
+ 1440 LDMFD13!,{0-12,14}
+ 1450 MOVS15,14
+ 1460 .eventmode13:CMP0,#4:MOVNES15,14:STMFD13!,{0-12,14}:MOV9,15:ORR10,9,#3:TEQP10,#0:MOVNV0,0:STMFD13!,{9,14}:BL soundrep:BL scrswmode13:BL clsmode13:BL star13:LDMFD13!,{9,14}:TEQP9,#0:MOVNV0,0:LDMFD13!,{0-12,14}:MOVS15,14
+ 1470 .eventmuser:CMP0,#4:MOVNES15,14:STMFD13!,{0-12,14}:MOV9,15:ORR10,9,#3:TEQP10,#0:MOVNV0,0:STMFD13!,{9,14}:BL soundrep:LDMFD13!,{9,14}:TEQP9,#0:MOVNV0,0:LDMFD13!,{0-12,14}:MOVS15,14
+ 1480 MOVS15,14
+ 1490 .tampel:BL calls1:BL calls2
+ 1500 .scrno:DCD0:.scrllmofflp:STMFD13!,{14}:MOV0,#208:STR0,scrno:MOV0,#0:FNadr(1,"f1",1):STR0,[1]:FNadr(1,"f2",1):STR0,[1]:FNadr(1,"d2",1):STR0,[1]:FNadr(1,"d1",1):STR0,[1]:ADR0,blacnk:FNadr(1,"s2",1):STR0,[1]:FNadr(1,"s1",1):STR0,[1]
+ 1510 .scrllmofflploop:MOV0,#19:SWI "OS_Byte":BL scrswmode9:BL clsmode9:BL star:BL calls1:BL calls2:BL soundrep:LDR0,scrno:SUBS0,0,#1:STR0,scrno
+ 1520 BPL scrllmofflploop
+ 1530 LDMFD13!,{15}^
+ 1540 .fadeout9:STMFD13!,{14}:MOV0,#208:STR0,scrno:.fadeoutlp9:MOV0,#19:SWI "OS_Byte":BL scrswmode9:BL clsmode9:BL star:BL soundrep:LDR0,scrno:SUBS0,0,#1:STR0,scrno:ADD1,0,0,LSL#1:FNadr(2,"voler",1):STR1,[2]
+ 1550 BPL fadeoutlp9:MOV1,#0:FNadr(2,"voler",1):STR1,[2]:LDMFD13!,{15}^
+ 1560 .fadein:STMFD13!,{14}:MOV0,#0:STR0,scrno:.fadeinlp:MOV0,#19:SWI "OS_Byte":BL scrswmode13:BL clsmode13:BL star13:BL soundrep:LDR0,scrno:ADD0,0,#1:STR0,scrno:ADD1,0,0,LSL#1:FNadr(2,"voler",1):STR1,[2]
+ 1570 CMP 0,#208:BNE fadeinlp:MOV1,#255:FNadr(2,"voler",1):STR1,[2]:LDMFD13!,{15}^
+ 1580 .scrllmonlp:STMFD13!,{14}:MOV0,#0:STR0,scrno:MOV0,#0:FNadr(1,"f1",1):STR0,[1]:FNadr(1,"f2",1):STR0,[1]:FNadr(1,"d2",1):STR0,[1]:FNadr(1,"d1",1):STR0,[1]:ADR0,blacnk2:FNadr(1,"s2",1):STR0,[1]:FNadr(1,"s1",1):STR0,[1]
+ 1590 .scrllmonlploop:MOV0,#19:SWI "OS_Byte":BL scrswmode9:BL clsmode9:BL star:BL calls1:BL calls2:BL soundrep:LDR0,scrno:ADD0,0,#1:STR0,scrno
+ 1600 CMP 0,#208:BNE scrllmonlploop
+ 1610 LDMFD13!,{15}^
+ 1620 .blacnk:DCD&71717172:DCD&71717171:DCD&71717171:DCD&71717171:DCD&71717171:DCD&71717171:DCD&71717171:DCD&71717171
+ 1630 DCB&71
+ 1640 DCB255:ALIGN
+ 1650 .blacnk2:DCD&6F6F6F70:DCD&6F6F6F6F:DCD&6F6F6F6F:DCD&6F6F6F6F:DCD&6F6F6F6F:DCD&6F6F6F6F:DCD&6F6F6F6F:DCD&6F6F6F6F:DCB&6F:DCB255:ALIGN
+ 1660 .initializemode13:STMFD13!,{14}:MOV0,#19:SWI "OS_Byte":SWI 256+22:SWI 256+13:SWI "OS_RemoveCursors"
+ 1670 SWI 22:MOVNV0,0:MOV7,#&03400000:MOV0,#47+16<<14:MOV1,#47+176<<14:MOV2,#36<<14:MOV3,#36+256<<14:ADD0,0,#(%10001100)<<24:ADD1,1,#(%10010000)<<24:ADD2,2,#(%10101100)<<24:ADD3,3,#(%10110000)<<24:STMIA7,{0-3}
+ 1680 MOV0,#40+16<<14:MOV1,#60+176<<14:MOV2,#16<<14:MOV3,#20+288+8<<14:ADD0,0,#&88<<24:ADD1,1,#&94<<24:ADD2,2,#&A8<<24:ADD3,3,#&B4<<24:STMIA7,{0-3}:TEQP15,#0:MOVNV0,0
+ 1690 MOV0,#&10C0:LDMIA0,{0}:MOV1,#0:MOV2,#0:MOV3,#0:MOV4,#0:MOV5,#320*280*2/4:.loopcls13:STMIA0!,{1-4}:SUBS5,5,#4:BNE loopcls13
+ 1700 MOV0,#reload:FNadr(1,"scrswmode13",0):STMDB0!,{1}:FNadr(1,"soundrep",1):STMDB0!,{1}:FNadr(1,"clsmode13",0):STMDB0!,{1}:FNadr(1,"star13",1):STMDB0!,{1}
+ 1710 LDMFD13!,{15}^
+ 1720 .initialize
+ 1730 STMFD13!,{14}
+ 1740 MOV0,#200:MOV1,#3:SWI "OS_Byte"
+ 1750 MOV0,#229
+ 1760 MOV1,#255
+ 1770 MOV2,#0
+ 1780 SWI "OS_Byte"
+ 1790 \LDR0,repater:\MOVS0,0:\BLEQ speedlooperXXXX
+ 1800 MOV0,#2:SWI "Sound_Enable":BL soundinit
+ 1810 LDMFD13!,{15}^
+ 1820 .initializemode9
+ 1830 STMFD13!,{14}
+ 1840 MOV0,#19:SWI "OS_Byte"
+ 1850 SWI 256+22
+ 1860 SWI 256+9
+ 1870 SWI "OS_RemoveCursors"
+ 1880 ADR10,recols:MOV11,#endrecols-recols:.looprecol:LDRB0,[10],#1:SWI "OS_WriteC":SUBS11,11,#1:BNE looprecol
+ 1890 SWI 22:MOVNV0,0:MOV7,#&03400000:MOV0,#47<<14:MOV1,#47+192<<14:MOV2,#24<<14:MOV3,#24+280<<14:ADD0,0,#(%10001100)<<24:ADD1,1,#(%10010000)<<24:ADD2,2,#(%10101100)<<24:ADD3,3,#(%10110000)<<24:STMIA7,{0-3}
+ 1900 MOV0,#40<<14:MOV1,#47+192+14<<14:MOV2,#16<<14:MOV3,#20+288+8<<14:ADD0,0,#&88<<24:ADD1,1,#&94<<24:ADD2,2,#&A8<<24:ADD3,3,#&B4<<24:STMIA7,{0-3}:TEQP15,#0:MOVNV0,0
+ 1910 MOV0,#&10C0:LDMIA0,{0}:MOV1,#0:MOV2,#0:MOV3,#0:MOV4,#0:MOV5,#192*280*2/4*2:.loopcls:STMIA0!,{1-4}:SUBS5,5,#4:BNE loopcls
+ 1920 BL inits1
+ 1930 BL inits2
+ 1940 MOV0,#reload:FNadr(1,"scrswmode9",0):STMDB0!,{1}:FNadr(1,"soundrep",1):STMDB0!,{1}:FNadr(1,"clsmode9",0):STMDB0!,{1}:FNadr(1,"star",2):STMDB0!,{1}:FNadr(1,"calls1",1):STMDB0!,{1}:FNadr(1,"calls2",1):STMDB0!,{1}:FNadr(1,"starneb",1)
+ 1950 STMDB0!,{1}:FNadr(1,"starnebfo",1):STMDB0!,{1}
+ 1960 LDMFD13!,{15}^
+ 1970 .recols:FNcolit(0,0,0,0):FNcolit(7,120,120,120):FNcolit(11,189,189,189):FNcolit(15,255,225,0):FNcolit(12,0,96,96):FNcolit(13,0,160,160):FNcolit(14,0,240,240)
+ 1980 ]FORA%=7TO15:[OPTpass:FNcolit(FNchang(A%),48+24*(A%-7),0,0):]NEXT:[OPTpass
+ 1990 ALIGN
+ 2000 .endrecols
+ 2010 ]=0

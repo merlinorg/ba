@@ -1,0 +1,127 @@
+>L.
+10000DEFFNcolswish
+10010[OPTpass
+10020.old_handle         ; Branch to old handler
+10030B &038006B8
+10040.handler            ; The new interupt handler.
+10050STMFD 13!,{0-2}
+10060MOV 0,#&3200000     ; IOC address
+10070LDRB 1,[0,#&14]     ; Check who has interupted the big guy!
+10080TST 1,#1<<3         ; Is it vsync?
+10090BNE vsync           ; Yes? branch to vsync code then.
+10100TST 1,#1<<6         ; Is it timer1?
+10110BNE timer1          ; If so branch to timer1 code.
+10120LDMFD 13!,{0-2}     ; It's none of them? - Piss off then!
+10130B old_handle
+10140.TST EQUD 0
+10150.vsync              ; Code executed on vsync
+10160LDR 1,first         ; Set timer1 to first setting...
+10170STRB 1,[0,#&50]     ; (Lo byte)
+10180MOV 1,1,LSR#8
+10190STRB 1,[0,#&54]     ; (Hi byte)
+10200STRB 1,[0,#&58]     ; ...and let it ripp!
+10210MOV 1,#1<<6         ; Clear timer1 interupt
+10220STRB 1,[0,#&14]
+10230MOV0,#0:STR 0,shift
+10240MOV0,#1:STR0,ship
+10250LDR0,colew:SUBS0,0,#1:ADDMI0,0,#96:STR0,colour:STR0,colew
+10260LDMFD 13!,{0-2}     ; I've had enough of this, lets leave.
+10270B old_handle
+10280.first EQUD 1365
+10290.diam EQUD 400
+10300.addsub EQUD 0
+10310.timer1             ; Timer1 interupt code.
+10320MOV 1,#1<<6         ; Alright mate!, the it's being handled!
+10330STRB 1,[0,#&14]
+10340LDR 1,diam          ; Set timer going again
+10350STRB 1,[0,#&50]
+10360MOV 1,1,LSR#8
+10370STRB 1,[0,#&54]
+10380LDR 1,colour        ; Lets display another colour this time.
+10390ADD 1,1,#1          ; Already in VIDC palette form
+10400CMP1,#96:SUBPL1,1,#96       ; (&00F full red to &000 black)
+10410STR 1,colour        ; Changing palette entry 0 so value not ORRed
+10420:AND2,1,#96:AND1,1,#31:MOV2,2,LSR#3:STR2,shift
+10430CMP 1,#15
+10440RSBGT 1,1,#31
+10450LDR2,ship:MOVS2,2:MOVNE1,#0:STRNE1,ship
+10460LDR 2,colour        ; Shift faded colour to R,G, or B
+10470CMP 2,#0
+10480BNE palette
+10490LDR 2,shift
+10500ADD 2,2,#4
+10510CMP 2,#8
+10520MOVGT 2,#0
+10530.palette            ; Update palette
+10540LDR 2,shift         ; Change to R,G or B
+10550CMP 2,#8:MOVGT 2,#0
+10560MOV 1,1,LSL2
+10570MOV 0,#&3400000     ; VIDC address
+10580ORR 1,1,#14<<26
+10590STR 1,[0,#4]        ; Store palette data in VIDC
+10600BIC1,1,#255<<26:ORR 1,1,#20<<26     ; Also set palette entry 16
+10610ORR 1,1,#16<<26     ; Also set palette entry 16
+10620STR 1,[0,#4]
+10630LDMFD 13!,{0-2}     ; OK, that's all for now...
+10640SUBS 15,14,#4       ; Musn't go to old_handle or timer1 disabled.
+10650.colour EQUD 0
+10660.colew:DCD0
+10670.shift  EQUD 0
+10680.ship:DCD0
+10690.init               ; Set up new handler etc
+10700SWI "OS_IntOff"
+10710SWI "OS_EnterOS"    ; SVC mode please.
+10720MOV 2,15            ; Remember PSR for returning
+10730MOV 0,#&3200000     ; IOC address
+10740MOV 1,#255          ; Ensure vsync interupt's first.
+10750STRB 1,[0,#&50]
+10760STRB 1,[0,#&54]
+10770LDRB 1,[0,#&18]     ; Remember original IRQ,FIQ masks
+10780STRB 1,IRQA
+10790LDRB 1,[0,#&28]
+10800STRB 1,IRQB
+10810LDRB 1,[0,#&38]
+10820STRB 1,FIQ
+10830ORR 1,2,#12<<24     ; Turn off all interupts
+10840TEQP 1,#0
+10850MOV 1,#8+32+64      ; All off except T0,T1,vsync
+10860STRB 1,[0,#&18]
+10870MOV 1,#2+128+4 ; 4 seems to be Serial...
+10880STRB 1,[0,#&28]
+10890MOV 1,#0            ; All fast interupts off
+10900STRB 1,[0,#&38]
+10910TEQP 2,#3           ; Everything's set so lets go...
+10920MOVNV 0,0
+10930MOV 15,14
+10940.IRQA EQUD 0
+10950.IRQB EQUD 0
+10960.FIQ  EQUD 0
+10970.off                ; I'm sick of this, turn it off!
+10980SWI "OS_EnterOS"    ; SVC mode of course
+10990MOV 2,15
+11000MOV 0,#&3200000
+11010ORR 1,2,#12<<24     ; Turn off all interupts
+11020TEQP 1,#0
+11030LDR 1,IRQA          ; Reset interupt masks
+11040STRB 1,[0,#&18]
+11050LDR 1,IRQB
+11060STRB 1,[0,#&28]
+11070LDR 1,FIQ
+11080STRB 1,[0,#&38]
+11090TEQP 2,#3           ; Reset entry state
+11100MOVNV 0,0
+11110MOV 0,#20:SWI 0     ; Reset colours
+11120MOV 15,14
+11130]
+11140NEXT
+11150
+11160P%=&18:[OPT2:B handler:]
+11170CALL init
+11180=0
+11190
+11200DEFPROCoff
+11210P%=&18:[OPT2:B &38006B8:]
+11220CALL off
+11230ENDPROC
+>*SPOOL
+

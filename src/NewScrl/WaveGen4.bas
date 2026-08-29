@@ -1,0 +1,17 @@
+   10 REM>WaveGen4
+   20 LIBRARY("WaveFNs2")
+   30 REM280 high ... -108 >> 108
+   40 DIM C% 131072
+   50 E%=C%+131068
+   60 o=0
+   70 MODE15
+   80 FORA=0TO1023
+   90 PROCdo(16-16*COS(A*PI/256),12*23-32+32*COS(A*PI/256))
+  100 NEXT
+  110  
+  120 OSCLI("SAVE WaveTable "+STR$~(E%+4)+" "+STR$~(C%+131072))
+  130 END
+  140  
+  150 REM PROCdo(O,H)
+  160  
+  170 PPROCstraight(O,H,L)
