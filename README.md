@@ -2,6 +2,8 @@
 
 ![The !Ba demo](ba.png)
 
+**[Watch it in your browser](https://merlinorg.github.io/ba/)**
+
 `!Ba` — *Bananaland* — is an Acorn Archimedes demo written around
 1990–1992 by SICK ("the Slightly Intelligent Crazy Rosebi"): Merlin
 Hughes, Conrad Hughes and Andrew Block.
