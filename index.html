@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bananaland — a 1990s Acorn Archimedes demo by SICK</title>
+<meta name="description" content="Watch !Ba (Bananaland), an Acorn Archimedes demo by SICK, in your browser.">
+<meta property="og:image" content="https://merlinorg.github.io/ba/ba.png">
+<style>
+  body { margin: 0; background: #111; color: #ddd; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1024px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  h1 { margin: 0 0 .25rem; font-size: 1.8rem; }
+  p { margin: .5rem 0; }
+  a { color: #8cf; }
+  .play { display: block; position: relative; margin: 1rem 0 .5rem; }
+  .play img { display: block; width: 100%; image-rendering: pixelated; }
+  .play span { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: .6rem 1.2rem; border-radius: .5rem; background: rgba(0,0,0,.75);
+    color: #fff; font-size: 1.25rem; font-weight: 600; white-space: nowrap; }
+  .play:hover span { background: #2a6fdb; }
+  .small { font-size: .875rem; color: #999; }
+</style>
+</head>
+<body>
+<main>
+  <h1>!Ba — Bananaland</h1>
+  <p>An Acorn Archimedes demo written around 1990–1992 by SICK (“the Slightly
+  Intelligent Crazy Rosebi”): Merlin Hughes, Conrad Hughes and Andrew Block.
+  BBC BASIC V with inline ARM2 assembler, recovered in 2026 from backups of a
+  1990s SCSI drive.</p>
+
+  <a class="play" href="https://archi.medes.live/#disc=https://merlinorg.github.io/ba/ba.adf&amp;autoboot=desktop%20filer_run%20adfs::0.$.!Ba&amp;ff=14400">
+    <img src="ba.png" alt="Bananaland running on an emulated Acorn Archimedes">
+    <span>▶ Watch in your browser</span>
+  </a>
+  <p class="small">Runs in <a href="https://archi.medes.live/">Archimedes
+  Live!</a>, a web build of Arculator, on an A3000 with RISC OS 3.
+  Click the emulator to give it the keyboard and mouse.
+  <br><a href="ba.adf" download>Download the disc image</a> ·
+  <a href="https://github.com/merlinorg/ba">Source on GitHub</a></p>
+
+</main>
+</body>
+</html>
