@@ -13,7 +13,9 @@ LZ-compressed with the demo's own packer and unpacked by tiny loader
 stubs at fixed addresses. Recovered in 2026 from PackDir backups of a
 1990s SCSI drive.
 
-- `ba.adf` — 800K ADFS floppy image of the released demo (v2.02).
+- `ba.adf` — 800K ADFS floppy image of the pre-release demo (v2.01).
+  The later v2.02 build reboots under Arculator and Archimedes Live, so
+  it is not included.
   Mount in Arculator or RPCEmu and double-click `!Ba`.
 - `adfs/` — the original `Src` source tree, byte-exact, plus the
   `Library` it expects at `$.Library`. RISC OS metadata is kept as
